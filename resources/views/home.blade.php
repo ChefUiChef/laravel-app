@@ -46,7 +46,32 @@
           </div>
         </section>
       @endif
+      @if ($topRated)
         <section class="wish-section" aria-labelledby="catalogue-title">
+          <header class="wish-section__header">
+            <div>
+              <h2 class="wish-section__title" id="catalogue-title">
+                Mieux notés
+              </h2>
+              <p class="wish-section__subtitle">
+                Les jeux les mieux notés du moment
+              </p>
+            </div>
+          </header>
+
+          <div class="wish-section__content">
+            <div class="wish-home__grid">
+                @forelse ($topRated as $game)
+                    @include('partials.game-card', ['game' => $game])
+                @empty
+                    <p>Aucun jeu pour le moment.</p>
+                @endforelse
+            </div>
+            </div>
+          </div>
+        </section>
+      @endif
+        <section id="main-catalog" class="wish-section" aria-labelledby="catalogue-title">
           <header class="wish-section__header">
             <div>
               <h2 class="wish-section__title" id="catalogue-title">
@@ -57,32 +82,63 @@
               </p>
             </div>
             <div class="wish-section__actions">
-              <div class="wish-home__filters">
-                <label class="form-control wish-home__search" for="game-search">
-                  <span class="label-text">Rechercher</span>
-                  <input
+    <form method="GET" action="{{ route('home') }}#main-catalog">
+        <div class="wish-home__filters">
+
+            <label class="form-control wish-home__search" for="game-search">
+                <span class="label-text">Rechercher</span>
+                <input
                     id="game-search"
                     type="search"
+                    name="search"
                     class="input input-bordered"
-                    placeholder="Titre ou mot-cle"
-                  />
-                </label>
+                    placeholder="Titre ou mot-clé"
+                    value="{{ request('search') }}"
+                />
+            </label>
 
-                <label class="form-control" for="game-category">
-                  <span class="label-text">Categorie</span>
-                  <select id="game-category" class="select select-bordered">
-                    <option value="all">Toutes</option>
-                    <option value="RPG">RPG</option>
-                    <option value="Action">Action</option>
-                    <option value="Aventure">Aventure</option>
-                  </select>
-                </label>
+            <label class="form-control" for="game-category">
+                <span class="label-text">Catégorie</span>
+                <select
+                    id="game-category"
+                    name="category"
+                    class="select select-bordered"
+                >
+                    <option value="all" {{ request('category', 'all') == 'all' ? 'selected' : '' }}>
+                        Toutes
+                    </option>
+                    <option value="RPG" {{ request('category') == 'RPG' ? 'selected' : '' }}>
+                        RPG
+                    </option>
+                    <option value="Action" {{ request('category') == 'Action' ? 'selected' : '' }}>
+                        Action
+                    </option>
+                    <option value="Aventure" {{ request('category') == 'Aventure' ? 'selected' : '' }}>
+                        Aventure
+                    </option>
+                </select>
+            </label>
 
-                <button class="btn btn-secondary">
-                  Disponibles uniquement
-                </button>
-              </div>
-            </div>
+            <label class="form-control">
+                <span class="label-text">Disponibilité</span>
+                <input
+                    type="checkbox"
+                    name="available"
+                    value="1"
+                    class="checkbox"
+                    {{ request('available') ? 'checked' : '' }}
+                />
+                Disponibles uniquement
+            </label>
+
+            <button type="submit" class="btn btn-secondary">
+                Filtrer
+            </button>
+
+        </div>
+    </form>
+</div>
+
           </header>
 
           <div class="wish-section__stats">
