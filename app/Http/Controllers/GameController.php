@@ -13,16 +13,16 @@ class GameController extends Controller
     {
         $featured = Game::where('featured', true)->first();
         $topRated = Game::orderByDesc('rating')->limit(6)->get();
-        
+
         if(!$featured) return null;
         $games = Game::query()
         ->when($request->query('category'), fn ($query, $id) =>
             $query->where('category_id', $id))
         ->get();
-        
-        /**/
 
-        return view('home', ['games' => Game::all(), 'featured' => $featured, 'topRated' => $topRated]);
+        /**/
+/* patch $categories */
+        return view('home', ['games' => Game::all(), 'featured' => $featured, 'topRated' => $topRated, 'category' => $categories]);
     }
 
     public function show(int $id)

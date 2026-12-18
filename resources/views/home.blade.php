@@ -82,8 +82,7 @@
               </p>
             </div>
             <div class="wish-section__actions">
-    <form method="GET" action="{{ route('home') }}#main-catalog">
-        <div class="wish-home__filters">
+    <form method="GET" action="{{ route('home') }}" class="wish-home__filters">
 
             <label class="form-control wish-home__search" for="game-search">
                 <span class="label-text">Rechercher</span>
@@ -107,6 +106,11 @@
                     <option value="all" {{ request('category', 'all') == 'all' ? 'selected' : '' }}>
                         Toutes
                     </option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->name }}" {{ request('category') == $category->id ? 'selected' : '' }}>
+                            {{$category->name}}
+                        </option>
+                    @endforeach
                     <option value="RPG" {{ request('category') == 'RPG' ? 'selected' : '' }}>
                         RPG
                     </option>
@@ -135,7 +139,6 @@
                 Filtrer
             </button>
 
-        </div>
     </form>
 </div>
 
